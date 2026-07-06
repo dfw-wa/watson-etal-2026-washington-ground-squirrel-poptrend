@@ -5,11 +5,11 @@ Watson, J.W., Hayes, G.E., Amburgey, S.M., and Keren, I.N. In review. Washington
 
 ## Repository Table of Contents
 * Scripts
-*   <i>WashingtonGroundSquirrels_MultiseasonOccupancy_2012.2017.2022.R</i> - R script for pulling in data, preparing, and running model in jags 
+  * <i>WashingtonGroundSquirrels_MultiseasonOccupancy_2012.2017.2022.R</i> - R script for pulling in data, preparing, and running model in jags 
 * Models
-*   <i>TraditionalOccupancy_GroundSq_Herb.txt</i> - jags model code
+  * <i>TraditionalOccupancy_GroundSq_Herb.txt</i> - jags model code
 * Data
-*   <i>WAGS_input_2012.2017.2022_final.csv</i> - data file with detections by study area, site, survey, and year. 3-yr summed herbaceous foliar cover at each site for each year also included.
+  * <i>WAGS_input_2012.2017.2022_final.csv</i> - data file with detections by study area, site, survey, and year. 3-yr summed herbaceous foliar cover at each site for each year also included.
 * Figures - all manuscript figures generated from code in Scripts
 
 ## Package Versions
