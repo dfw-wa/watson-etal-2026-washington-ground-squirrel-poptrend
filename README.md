@@ -10,9 +10,9 @@ Watson, J.W., Hayes, G.E., Amburgey, S.M., and Keren, I.N. In review. Washington
 * Figures - all manuscript figures generated from code in Scripts
 
 ## Package Versions
-All code run R Version 4.5.2 and on a PC
-tidyverse 2.0.0
-ggplot2 4.0.1
-cowplot 1.2.0
-jagsUI 1.6.3
+All code run R Version 4.5.2 and on a PC    
+tidyverse 2.0.0    
+ggplot2 4.0.1    
+cowplot 1.2.0    
+jagsUI 1.6.3    
 abind 1.4.8
