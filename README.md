@@ -1,7 +1,7 @@
 # Washington Ground Squirrel Population Trend Analysis
 
 ## Publication
-Watson, J.W., Hayes, G.E., Amburgey, S.M., and Keren, I.N. In review. Washington ground squirrel (Urocitellus washingtoni) population trend analysis in a landscape impacted by agriculture. Journal of Wildlife Management. [DOI link inserted when available]
+Watson, J.W., Hayes, G.E., Amburgey, S.M., and Keren, I.N. In review. Washington ground squirrel (<i>Urocitellus washingtoni</i>) population trend analysis in a landscape impacted by agriculture. Journal of Wildlife Management. [DOI link inserted when available]
 
 ## Repository Table of Contents
 * Scripts - <i>WashingtonGroundSquirrels_MultiseasonOccupancy_2012.2017.2022.R</i> - R script for pulling in data, preparing, and running model in jags 
