@@ -1,0 +1,66 @@
+model
+{
+
+#Initial occupancy
+for(i in 1:nsite){
+  logit(psi1[i,1]) <- alpha0[area[i]] + alpha1*herb[i,1]
+  for(k in 2:nyr){
+    logit(gamma[i,k]) <- beta0[area[i]] + beta1*herb[i,k]
+    logit(epsilon[i,k]) <- delta0[area[i]] + delta1*herb[i,k]
+  } #yr
+} #site
+
+for(s in 1:narea){
+  for(k in 1:nyr){
+    p[s,k] ~ dunif(0,1)
+  } #yr
+} #area
+
+for(s in 1:narea){
+  alpha0[s] ~ dlogis(0,1)
+  beta0[s] ~ dlogis(0,1)
+  delta0[s] ~ dlogis(0,1)
+}
+alpha1 ~ dlogis(0,1)
+beta1 ~ dlogis(0,1)
+delta1 ~ dlogis(0,1)
+
+#Ecological model
+for(i in 1:nsite){
+  z[i,1] ~ dbern(psi1[i,1])
+  for(k in 2:nyr){
+    z[i,k] ~ dbern(z[i,k-1]*(1-epsilon[i,k]) + (1-z[i,k-1])*gamma[i,k])  #1-epsilon = persistence
+  } #yr
+} #site + area
+
+#Observational model
+for(i in 1:nsite){
+  for(k in 1:nyr){
+    for(j in 1:nsurv[i,k]){
+      y[i,j,k] ~ dbern(z[i,k]*p[area[i],k])
+    } #survey
+  } #year
+} #site + area
+
+#Derived parameters
+for(i in 1:nsite){
+  psi[i,1] <- psi1[i,1]
+  for(k in 2:nyr){
+    psi[i,k] <- psi[i,k-1]*(1-epsilon[i,k]) + (1-psi[i,k-1])*gamma[i,k]
+    growthr[i,k] <- psi[i,k]/psi[i,k-1]
+    turnover[i,k-1] <- (1-psi[i,k-1])*gamma[i,k]/psi[i,k]
+  } #year
+} #site + area
+
+#mean psi per study area
+for(s in 1:narea){
+  for(k in 1:nyr){
+    meanpsi[s,k] <- mean(psi[1:site[s],k])
+  }
+  for(k in 2:nyr){
+    meangam[s,k] <- mean(gamma[1:site[s],k])
+    meaneps[s,k] <- mean(epsilon[1:site[s],k])
+  }
+}
+
+}
