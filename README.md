@@ -11,6 +11,7 @@ Watson, J.W., Hayes, G.E., Amburgey, S.M., and Keren, I.N. In review. Washington
 * Data
   * <i>WAGS_input_2012.2017.2022_final.csv</i> - data file with detections by study area, site, survey, and year. 3-yr summed herbaceous foliar cover at each site for each year also included.
 * Figures - all manuscript figures generated from code in Scripts
+* Results - jags output not included but can be run from R code in Scripts
 
 ## Package Versions
 All code run R Version 4.5.2 and on a PC    
