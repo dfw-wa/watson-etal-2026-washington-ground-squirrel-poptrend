@@ -49,7 +49,18 @@ params <- c("p","meanpsi","meangam","meaneps","alpha0","alpha1","beta0","beta1",
 model.file <- "Models/TraditionalOccupancy_GroundSq_Herb.txt"
 
 sink(model.file)
-cat("model
+cat("
+data
+{
+  #index to allow calculation of study-area specific means
+  for(s in 1:narea){
+    for(i in 1:nsite){
+      dummyArea[i,s] <- step(-(area[i] - s)^2)/site[s]
+    }
+  }
+}
+
+model
 {
 
 #Initial occupancy
@@ -103,16 +114,17 @@ for(i in 1:nsite){
   } #year
 } #site + area
 
-#mean psi per study area
 for(s in 1:narea){
   for(k in 1:nyr){
-    meanpsi[s,k] <- mean(psi[1:site[s],k])
-  }
+    #mean psi per study area and year
+    meanpsi[s,k] <- dummyArea[,s] %*% psi[,k]
+  } #year
   for(k in 2:nyr){
-    meangam[s,k] <- mean(gamma[1:site[s],k])
-    meaneps[s,k] <- mean(epsilon[1:site[s],k])
-  }
-}
+    #mean gamma and epsilon per study area and year
+    meangam[s,k] <- dummyArea[,s] %*% gamma[,k]
+    meaneps[s,k] <- dummyArea[,s] %*% epsilon[,k]
+  } #year
+} #area
 
 }
 ")
